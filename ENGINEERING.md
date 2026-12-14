@@ -12,6 +12,8 @@ The runner records an operation ID and a digest of the request. If the same requ
 
 [Batch validation test](https://github.com/0xfunboy/yed1z/blob/f213d82c50974818028968c01049fba7a280ff64/tests/action-kernel.test.ts#L24-L45) · [Runner journal](https://github.com/0xfunboy/yed1z/blob/f213d82c50974818028968c01049fba7a280ff64/src/execution/runner-journal.ts#L85-L105)
 
+I also check what shipped. The [release verifier](https://github.com/0xfunboy/yed1z/blob/592e77aab00afe674447b868d3a57300bc6d859f/scripts/verify-release.ts#L91-L114) compares a fresh build with the published one, then checks the [file hashes](https://github.com/0xfunboy/yed1z/blob/592e77aab00afe674447b868d3a57300bc6d859f/release/SHA256SUMS). Even a README edit changes that inventory. I can update its digest without replacing the evidence from the original build.
+
 ## A browser stops answering
 
 In **AXENRA**, I simulate a restart after a browser operation begins, before the result arrives. The new task manager loads the same store. The task should read `interrupted` and the receipt should read `unconfirmed`. A retry with the old request ID retrieves the existing record. A new ID cannot silently repeat the action.
