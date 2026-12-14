@@ -64,7 +64,7 @@ A multiplayer mystery in the browser. I brought AIR³ avatars and [social memory
   </picture>
 </p>
 
-I built **aireward-llm** with two [24 GB RTX 3090s](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/). One runs on a PCIe x16 link, the other on x4. In [my fork of antirez's ds4](https://github.com/0xfunboy/ds4-multicuda), the first GPU runs the main graph while the second handles routed experts.
+I built **aireward-llm** with two [24 GB RTX 3090s](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/). One runs on a PCIe x16 link, the other on x4. In [my fork of antirez's ds4](https://github.com/0xfunboy/ds4-multicuda), the first GPU runs the main graph while the second handles routed experts. The [hybrid path](https://github.com/0xfunboy/ds4-multicuda/blob/main/docs/cuda-multigpu.md) also lets me split expert work between CUDA and an AVX2 CPU.
 
 **One model, two deployments.** For DeepSeek V4.1 Flash I integrated [KireiStudios' HIP runtime on two Strix Halo nodes](https://github.com/0xfunboy/StrixHaloClusterDS41Kirei) and [Strata on a single RTX 3090](https://github.com/0xfunboy/KireiStrataDS41-CUDA3090). On AMD I work on coordination between nodes. On NVIDIA I work on moving experts from host memory over PCIe.
 
@@ -80,7 +80,7 @@ On one RTX 3090, I compared two runs of Qwen3.8 Flash Next (UD-IQ3_XXS) with `n_
 
 Prefill improved, but the full response took **1.84 seconds longer**. I keep both runs so I can check the trade-off again when the workload changes.
 
-[Raw measurements and settings](https://github.com/0xfunboy/Cuda38flash39/blob/64088d241e75ca422ddd283edf5da5deec1b3efd/benchmarks/benchmark_history.json#L57-L101) · [Earlier DS41 experiments](https://github.com/0xfunboy/StrixHaloClusterDS41) · [DS41 model profile](https://github.com/0xfunboy/StrixHaloClusterDS41/blob/exp/ds41-q2-001/model-profile.json) · [MiMo artifact verification](https://github.com/0xfunboy/StrixHaloMimo26/blob/mimo26/main/docs/mimo26/MIMO26_BOOTSTRAP.md)
+[Raw measurements and settings](https://github.com/0xfunboy/Cuda38flash39/blob/64088d241e75ca422ddd283edf5da5deec1b3efd/benchmarks/benchmark_history.json#L57-L101) · [DS41 experiments](https://github.com/0xfunboy/StrixHaloClusterDS41) · [DS41 model profile](https://github.com/0xfunboy/StrixHaloClusterDS41/blob/main/model-profile.json) · [MiMo quality evaluation](https://github.com/0xfunboy/StrixHaloMimo26/blob/mimo26/main/docs/mimo26/quality-holdout-002/REPORT.md)
 
 </details>
 
@@ -102,7 +102,7 @@ I build **AIR³** at AIRewardrop for people who follow markets and trade on-chai
 - **Developer tools.** My [VSPiLink](https://github.com/0xfunboy/VSPiLink) extensions add a VS Code dashboard, guided MCP and OAuth setup, hosting controls and supervised Pi agents to [PiLink](https://github.com/0xfunboy/VSPiLink/blob/master/docs/UPSTREAM_LINEAGE.md). [Svolo](https://github.com/0xfunboy/svolo) lets a person and an agent take turns in the same browser.
 - **Model routing.** [GemRouter](https://github.com/0xfunboy/GemRouterFE) manages app permissions, quota tracking and fallback across permitted routes. It supports Gemini, NVIDIA NIM, Codex and Ollama, including local embeddings and vision, with a dashboard and selected OpenAI-compatible endpoints.
 - **Publishing.** I build ElizaOS clients for [Twitch](https://github.com/0xfunboy/client-twitch), [Reddit](https://github.com/0xfunboy/client-reddit) and [Farcaster](https://github.com/0xfunboy/client-farcaster). [AIR3 Social Studio](https://github.com/0xfunboy/air3-social-studio) gives editors a review step before publication.
-- **Market data.** [AIRapiserv](https://github.com/0xfunboy/AIRapiserv) feeds [AIRTrack](https://github.com/0xfunboy/AIRTrack) with normalized market data. [RIP2ETF](https://github.com/0xfunboy/RIP2ETF) builds structured ETF comparisons, [BINHACK](https://github.com/0xfunboy/binhack) tracks on-chain flows with integer accounting and [ZordBOT](https://github.com/0xfunboy/ZordBOT) coordinates Zcash Ordinal minting.
+- **Market data.** [AIRapiserv](https://github.com/0xfunboy/AIRapiserv) normalizes market data from multiple providers. [AIRTrack](https://github.com/0xfunboy/AIRTrack) tracks positions and profit or loss in real time. [RIP2ETF](https://github.com/0xfunboy/RIP2ETF) builds structured ETF comparisons, [BINHACK](https://github.com/0xfunboy/binhack) tracks on-chain flows with integer accounting and [ZordBOT](https://github.com/0xfunboy/ZordBOT) coordinates Zcash Ordinal minting.
 
 </details>
 
