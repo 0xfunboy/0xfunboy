@@ -1,75 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
-  <title id="title">0xfunboy: From agents to silicon.</title>
-  <desc id="desc">Founder and AI systems builder. Agent systems, inference engines, and hardware, illustrated as connected agents flowing through an inference runtime to two compute chips.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="408" viewBox="0 0 1280 408" role="img" aria-labelledby="title desc">
+  <title id="title">0xfunboy · From agents to silicon.</title>
+  <desc id="desc">AIRewardrop founder and AI systems builder. An exploded diagram connects an agent graph to a compute die and its copper contacts.</desc>
   <defs>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 H 0 V 28" fill="none" stroke="#22303d" stroke-width="0.7"/>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#20313e"/>
+      <circle r="1.8" fill="#435663"/>
     </pattern>
-    <linearGradient id="gridFade" x1="0" x2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.65"/>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#285061"/><stop offset="1" stop-color="#102330"/>
     </linearGradient>
-    <mask id="gridMask">
-      <rect width="1280" height="420" fill="url(#gridFade)"/>
-    </mask>
+    <linearGradient id="copper" x2="1" y2=".6">
+      <stop stop-color="#794127"/><stop offset="1" stop-color="#331f1b"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#2a6274" stop-opacity=".55"/><stop offset="1" stop-color="#102330" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pins" stroke="#ffb57d" stroke-width="4">
+      <path d="M20 0v12 M32 0v12 M44 0v12 M56 0v12 M68 0v12 M80 0v12 M92 0v12 M104 0v12 M116 0v12 M128 0v12 M140 0v12 M152 0v12"/>
+    </g>
+    <g id="node">
+      <ellipse rx="15" ry="8" fill="#123545" stroke="#a3e6e5" stroke-width="2.5"/>
+      <ellipse rx="6" ry="3" fill="#b9fffa"/>
+    </g>
   </defs>
-
-  <rect width="1280" height="420" rx="18" fill="#0b1119"/>
-  <rect x="1" y="1" width="1278" height="418" rx="17" fill="none" stroke="#293543"/>
-  <rect x="640" y="1" width="639" height="418" rx="17" fill="url(#grid)" mask="url(#gridMask)"/>
-  <path d="M 56 0 V 20" stroke="#fb923c" stroke-width="4"/>
-
+  <rect x="1" y="1" width="1278" height="406" rx="18" fill="#0b1119" stroke="#293543" stroke-width="2"/>
+  <rect x="640" y="2" width="638" height="404" rx="16" fill="url(#grid)" opacity=".55"/>
+  <ellipse cx="984" cy="200" rx="300" ry="260" fill="url(#light)"/>
+  <g stroke="#3c687a" fill="none" stroke-width="2">
+    <path d="M672 171h74l65-65 M641 196h130l40-40 M719 255h43l50-50 M731 282h80 M1158 106l48 48h74 M1158 204h122 M1158 283l56-56h66 M1158 297h46l32-32h44"/>
+    <g fill="#88c7cc" stroke="none"><circle cx="672" cy="171" r="4"/><circle cx="641" cy="196" r="4"/><circle cx="719" cy="255" r="4"/><circle cx="1206" cy="154" r="4"/></g>
+    <g fill="#fb923c" stroke="none"><circle cx="731" cy="282" r="4"/><circle cx="1204" cy="297" r="4"/></g>
+  </g>
+  <g transform="translate(984 0) scale(1)" stroke-linejoin="round">
+    <!-- Copper contacts, semiconductor die and agent graph -->
+    <g transform="translate(0 283)">
+      <path d="M-174 0v17L0 98l174-81V0" fill="#482c22" stroke="#fb923c" stroke-width="2"/>
+      <path d="M0-81 174 0 0 81-174 0Z" fill="url(#copper)" stroke="#ffac6e" stroke-width="2"/>
+      <use href="#pins" transform="matrix(1 .465 0 1 -174 3)"/>
+      <use href="#pins" transform="matrix(-1 .465 0 1 174 3)"/>
+      <path d="M0-63 136 0 0 63-136 0Z M0-47 101 0 0 47-101 0Z" fill="none" stroke="#fb923c" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke-dasharray="4 6" stroke-width="2">
+      <path d="M-151 204v79 M151 204v79 M0 274v82 M-80 241v77 M80 241v77" stroke="#f8af7c"/>
+      <path d="M-151 106v98 M151 106v98 M0 36v98" stroke="#6eaebb"/>
+    </g>
+    <g transform="translate(0 204)" stroke-width="2">
+      <path d="M-174 0v12L0 93l174-81V0" fill="#172532" stroke="#7394a5"/>
+      <path d="M0-81 174 0 0 81-174 0Z" fill="#162733" stroke="#afccda"/>
+      <g transform="matrix(1 .465 -1 .465 0 -62)" stroke="#7396a5" fill="#254453">
+        <rect width="134" height="134" rx="5"/>
+        <path d="M0 43h134 M0 90h134 M43 0v134 M90 0v134" stroke="#101c27" stroke-width="6"/>
+        <path d="M12 12h19v19H12z M12 56h19v21H12z M56 102h21v20H56z M102 56h20v21h-20z M102 102h20v20h-20z"/>
+        <rect x="49" y="49" width="35" height="35" fill="#fb923c" stroke="#ffca97"/>
+      </g>
+    </g>
+    <path d="M0 175v82 M-80 139v80 M80 139v80" stroke="#8ac4cc" stroke-width="2" stroke-dasharray="4 6"/>
+    <g transform="translate(0 106)" stroke-width="2.5">
+      <path d="M-174 0v9L0 90l174-81V0" fill="#19414f" stroke="#62aebb"/>
+      <path d="M0-81 174 0 0 81-174 0Z" fill="url(#glass)" stroke="#96dadd"/>
+      <path d="M-106 0 0-48 106 0 0 48Z M0-48v96 M-106 0h212" fill="none" stroke="#8dd4d9"/>
+      <use href="#node" x="-106"/>
+      <use href="#node" y="-48"/>
+      <use href="#node" x="106"/>
+      <use href="#node" y="48"/>
+      <ellipse rx="29" ry="15" fill="#182734" stroke="#ffad72"/>
+      <ellipse rx="16" ry="8" fill="#fb923c"/>
+    </g>
+  </g>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
-    <text x="56" y="77" fill="#f0f4f8" font-size="30" font-weight="700" letter-spacing="-1">0xfunboy<tspan fill="#fb923c">.</tspan></text>
-    <text x="57" y="110" fill="#aab6c3" font-size="13" font-weight="600" letter-spacing="2.3">FOUNDER / AI SYSTEMS BUILDER</text>
-
-    <text x="52" y="214" fill="#f0f4f8" font-size="76" font-weight="700" letter-spacing="-3.5">From agents</text>
-    <text x="52" y="296" fill="#f0f4f8" font-size="76" font-weight="700" letter-spacing="-3.5">to silicon<tspan fill="#fb923c">.</tspan></text>
-
-    <path d="M 56 336 H 672" stroke="#2a3542"/>
-    <text x="56" y="373" fill="#aab6c3" font-size="13" font-weight="500" letter-spacing="1.5">AGENT SYSTEMS <tspan fill="#fb923c">/</tspan> INFERENCE ENGINES <tspan fill="#fb923c">/</tspan> HARDWARE</text>
-
-    <text x="820" y="61" fill="#8093a6" font-size="11" font-weight="600" letter-spacing="2">BUILD · MEASURE · REFINE</text>
-
-    <g fill="none" stroke="#496374" stroke-width="1.5">
-      <path d="M 856 145 V 163 H 1024 V 184"/>
-      <path d="M 1024 145 V 184"/>
-      <path d="M 1192 145 V 163 H 1024"/>
-      <path d="M 1024 254 V 274 H 912 V 304"/>
-      <path d="M 1024 274 H 1136 V 304"/>
+    <path transform="translate(56 37)" d="M0 27 9 0h9L9 27Z M15 27 24 0h9l-9 27Z" fill="#fb923c"/>
+    <text x="103" y="62" fill="#f3f6fa" font-size="35" font-weight="700" letter-spacing="-1">0xfunboy</text>
+    <text x="56" y="100" fill="#95cfd2" font-size="17" font-weight="600" letter-spacing="2">FOUNDER / AIREWARDROP</text>
+    <g fill="#f3f6fa" font-size="87" font-weight="700" letter-spacing="-3.8">
+      <text x="52" y="193">From agents</text>
+      <text x="52" y="283">to silicon<tspan fill="#fb923c">.</tspan></text>
     </g>
-    <g fill="#6bb9c2">
-      <circle cx="856" cy="163" r="2.5"/>
-      <circle cx="1024" cy="163" r="3"/>
-      <circle cx="1192" cy="163" r="2.5"/>
-    </g>
-
-    <g fill="#121e29" stroke="#3b5363">
-      <rect x="820" y="93" width="72" height="52" rx="12"/>
-      <rect x="988" y="93" width="72" height="52" rx="12"/>
-      <rect x="1156" y="93" width="72" height="52" rx="12"/>
-    </g>
-    <g fill="none" stroke="#88c7cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 843 118 L 856 108 L 869 118 L 856 131 Z M 843 118 H 869 M 856 108 V 131"/>
-      <path d="M 1012 110 H 1036 V 128 H 1012 Z M 1018 105 V 110 M 1030 105 V 110 M 1018 128 V 133 M 1030 128 V 133"/>
-      <path d="M 1180 119 L 1192 107 L 1204 119 L 1192 131 Z M 1187 119 H 1197 M 1192 114 V 124"/>
-    </g>
-
-    <rect x="820" y="184" width="408" height="70" rx="10" fill="#17212c" stroke="#52606e"/>
-    <path d="M 820 202 V 236" stroke="#fb923c" stroke-width="3"/>
-    <text x="846" y="213" fill="#f0f4f8" font-size="18" font-weight="600">Inference runtime</text>
-    <text x="846" y="237" fill="#aab6c3" font-size="12" letter-spacing="1">ORCHESTRATE / EXECUTE / OPTIMIZE</text>
-    <circle cx="1202" cy="205" r="3" fill="#fb923c"/>
-
-    <g fill="none" stroke="#748294" stroke-width="2">
-      <path d="M 888 300 V 308 M 904 300 V 308 M 920 300 V 308 M 936 300 V 308 M 888 364 V 372 M 904 364 V 372 M 920 364 V 372 M 936 364 V 372 M 868 316 H 876 M 868 332 H 876 M 868 348 H 876 M 948 316 H 956 M 948 332 H 956 M 948 348 H 956"/>
-      <path d="M 1112 300 V 308 M 1128 300 V 308 M 1144 300 V 308 M 1160 300 V 308 M 1112 364 V 372 M 1128 364 V 372 M 1144 364 V 372 M 1160 364 V 372 M 1092 316 H 1100 M 1092 332 H 1100 M 1092 348 H 1100 M 1172 316 H 1180 M 1172 332 H 1180 M 1172 348 H 1180"/>
-    </g>
-    <rect x="876" y="308" width="72" height="56" rx="5" fill="#20272f" stroke="#dca070"/>
-    <rect x="1100" y="308" width="72" height="56" rx="5" fill="#20272f" stroke="#dca070"/>
-    <g fill="#f1c8a7" font-size="13" font-weight="600" text-anchor="middle" letter-spacing="0.7">
-      <text x="912" y="341">CPU</text>
-      <text x="1136" y="341">GPU</text>
-    </g>
+    <path d="M56 321H650" stroke="#3a505f" stroke-width="2"/>
+    <text x="56" y="368" font-size="20" letter-spacing="1.2" font-weight="500" fill="#c6d3de">AGENT HARNESSES <tspan fill="#fb923c"> / </tspan> INFERENCE <tspan fill="#fb923c"> / </tspan> HARDWARE</text>
   </g>
 </svg>
