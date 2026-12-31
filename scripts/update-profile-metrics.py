@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -109,10 +109,30 @@ def language_bytes(repositories: list[dict], token: str) -> Counter:
         require(all(isinstance(name, str) and name and nonnegative_int(size) for name, size in languages.items()), "Malformed language byte counts")
         return languages
 
+    # Limit submitted work, not just worker threads. A failed request must
+    # not leave the rest of the profile queued against the API rate limit.
+    workers = 6
+    remaining = iter(enumerate(repositories))
+    results: list[dict] = [{} for _ in repositories]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pending = {}
+        while True:
+            while len(pending) < workers:
+                item = next(remaining, None)
+                if item is None:
+                    break
+                index, repo = item
+                pending[pool.submit(one_repository, repo)] = index
+            if not pending:
+                break
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                results[pending.pop(future)] = future.result()
+
+    # Retain input order for equal byte counts regardless of response timing.
     total: Counter = Counter()
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for languages in pool.map(one_repository, repositories):
-            total.update(languages)
+    for languages in results:
+        total.update(languages)
     total = Counter({name: size for name, size in total.items() if size})
     require(sum(total.values()) > 0, "No language bytes were returned")
     return total

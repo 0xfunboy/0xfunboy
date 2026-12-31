@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1] / "scripts" / "update-profile-metrics.py"
 SPEC = importlib.util.spec_from_file_location("profile_metrics", SOURCE)
@@ -54,6 +55,33 @@ class CalendarRolloverTests(unittest.TestCase):
         end = date(2026, 9, 13)
         with self.assertRaisesRegex(ValueError, "do not match GitHub's total"):
             metrics.parse_calendar(calendar_html(date(2025, 9, 7), date(2025, 9, 14), end, total=366), end)
+
+
+class LanguageRequestTests(unittest.TestCase):
+    def test_requests_stay_bounded_when_a_response_is_invalid(self):
+        repos = [{"languages_url": str(index)} for index in range(500)]
+        with metrics.ThreadPoolExecutor(max_workers=6) as pool:
+            with patch.object(metrics, "ThreadPoolExecutor", return_value=pool), \
+                    patch.object(pool, "submit", wraps=pool.submit) as submit, \
+                    patch.object(metrics, "fetch", return_value='{"Python": -1}') as fetch:
+                with self.assertRaisesRegex(ValueError, "Malformed language byte counts"):
+                    metrics.language_bytes(repos, "")
+        self.assertEqual(submit.call_count, 6)
+        self.assertLessEqual(fetch.call_count, 6)
+
+    def test_totals_use_every_repo_once_and_preserve_tie_order(self):
+        repos = [{"languages_url": str(index)} for index in range(25)]
+        def language_data(url, token):
+            if url == "0":
+                return '{"Python": 2, "Omitted": 0}'
+            if url == "24":
+                return '{"Go": 2}'
+            return '{"Java": 1}'
+        with patch.object(metrics, "fetch", side_effect=language_data) as fetch:
+            counts = metrics.language_bytes(repos, "")
+        self.assertEqual(fetch.call_count, 25)
+        self.assertCountEqual([call.args[0] for call in fetch.call_args_list], [str(i) for i in range(25)])
+        self.assertEqual(counts.most_common(), [("Java", 23), ("Python", 2), ("Go", 2)])
 
 
 if __name__ == "__main__":
